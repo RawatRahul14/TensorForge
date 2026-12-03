@@ -1,0 +1,169 @@
+# === Build System ===
+[build-system]
+requires = ["setuptools>=75.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+# === Project Configuration ===
+[project]
+
+name = "tensorforge"
+version = "0.1.0"
+description = "An educational machine learning and deep learning implementation library, built from scratch."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+
+authors = [
+    { name = "Rahul Rawat" }
+]
+
+keywords = [
+    "machine-learning",
+    "deep-learning",
+    "artificial-intelligence",
+    "neural-networks",
+    "linear-regression",
+    "logistic-regression",
+    "gradient-descent",
+    "optimization",
+    "numpy",
+    "pytorch",
+    "tensorflow",
+    "computer-vision",
+    "natural-language-processing",
+    "transformers",
+    "from-scratch"
+]
+
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Intended Audience :: Developers",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13"
+]
+
+# === Core Dependencies ===
+dependencies = [
+    "numpy>=2.0,<3.0",
+    "pandas>=2.2,<3.0",
+    "scipy>=1.13,<2.0",
+    "matplotlib>=3.9,<4.0",
+    "scikit-learn>=1.5,<2.0"
+]
+
+# === Optional Dependencies ===
+[project.optional-dependencies]
+
+# Deep Learning
+dl = [
+    "torch>=2.5",
+    "torchvision>=0.20"
+]
+
+# TensorFlow ecosystem
+tensorflow = [
+    "tensorflow>=2.18"
+]
+
+# NLP and Transformers
+nlp = [
+    "transformers>=4.45",
+    "datasets>=3.0",
+    "tokenizers>=0.20",
+    "sentence-transformers"
+]
+
+# Computer Vision
+vision = [
+    "opencv-python>=4.10",
+    "pillow>=10.0"
+]
+
+# Jupyter environment
+notebooks = [
+    "jupyterlab>=4.0",
+    "ipykernel>=6.29",
+    "ipywidgets>=8.1"
+]
+
+# Development Dependencies
+dev = [
+    "pytest>=8.0,<9.0",
+    "pytest-cov>=5.0",
+    "ruff>=0.6",
+    "mypy>=1.11,<2.0",
+    "pre-commit>=3.8"
+]
+
+# Install all optional dependencies
+all = [
+    "torch>=2.5",
+    "torchvision>=0.20",
+    "tensorflow>=2.18",
+    "transformers>=4.45",
+    "datasets>=3.0",
+    "tokenizers>=0.20",
+    "sentence-transformers",
+    "opencv-python>=4.10",
+    "pillow>=10.0",
+    "jupyterlab>=4.0",
+    "ipykernel>=6.29",
+    "ipywidgets>=8.1"
+]
+
+# === Project URLs ===
+[project.urls]
+
+Repository = "https://github.com/RawatRahul14/TensorForge"
+Issues = "https://github.com/RawatRahul14/TensorForge/issues"
+
+# === Setuptools Configuration ===
+[tool.setuptools.packages.find]
+
+where = ["src"]
+
+# === Pytest Configuration ===
+[tool.pytest.ini_options]
+
+asyncio_mode = "auto"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-ra"
+
+# === Ruff Configuration ===
+[tool.ruff]
+
+target-version = "py311"
+line-length = 88
+
+[tool.ruff.lint]
+
+select = [
+    "E",
+    "F",
+    "I",
+    "UP",
+    "B",
+    "SIM"
+]
+
+# === Mypy Configuration ===
+[tool.mypy]
+
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+check_untyped_defs = true
+no_implicit_optional = true
+
+[dependency-groups]
+dev = [
+    "pytest-asyncio>=1.5.0",
+]
